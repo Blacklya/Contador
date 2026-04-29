@@ -1,6 +1,7 @@
 package com.example.exemplo;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,10 +14,9 @@ import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button buttonAvancar, buttonVoltar;
+    Button buttonAvancar, buttonVoltar, button_proxima_tela;
     ImageView imageView;
     int imagens [] = new int []{R.drawable.cachorro,R.drawable.happy,R.drawable.patinho,R.drawable.porquinho};
-
 
     int posicao=0;
 
@@ -30,13 +30,14 @@ public class MainActivity extends AppCompatActivity {
         imageView = findViewById(R.id.imageView);
 
         buttonAvancar.setOnClickListener( v -> {
-                posicao++;
-                if (posicao>= imagens.length) {
-                    posicao=0;
-                }
-                imageView.setImageResource(imagens[posicao]);
+            posicao++;
+            if (posicao>= imagens.length) {
+                posicao=0;
+            }
+            imageView.setImageResource(imagens[posicao]);
 
         });
+
 
         buttonVoltar.setOnClickListener( v -> {
             posicao--;
@@ -47,6 +48,20 @@ public class MainActivity extends AppCompatActivity {
 
         });
 
+
+        //Clicando para ir para outra tela
+
+        button_proxima_tela.setOnClickListener( v -> {
+            Intent i = new Intent(getApplicationContext(), MainActivity2.class);
+            startActivity(i);
+        });
+
+
+        String strPalavra = "Olá mundo";
+
+        // Passando para a outra tela os valores
+        Intent i = new Intent(getApplicationContext(), MainActivity2.class);
+        i.putExtra("palavra", strPalavra);
     }
 
     @Override
